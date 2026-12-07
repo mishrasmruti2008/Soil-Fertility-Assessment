@@ -1,0 +1,1041 @@
+/* ==========================================
+   SOILSENSE - FARMER FRIENDLY WEBSITE
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap');
+
+:root {
+  --green: #286b3d;
+  --dark-green: #194b2c;
+  --leaf: #75a94c;
+  --light-green: #e4f1dc;
+  --cream: #fffdf3;
+  --soil: #805638;
+  --brown: #60432e;
+  --yellow: #f3cc65;
+  --text: #294b32;
+  --muted: #526b55;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--cream);
+  min-height: 100vh;
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: 'Lora', Georgia, serif;
+}
+
+/* ==========================================
+   PAGE TRANSITIONS
+========================================== */
+
+.page {
+  display: none;
+  min-height: 100vh;
+  animation: appear .5s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   WELCOME PAGE
+========================================== */
+
+#welcome {
+  display: none;
+  min-height: 100vh;
+  padding: 25px 7%;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 85% 20%, #dcefc8, transparent 30%),
+    linear-gradient(135deg, #fffef5, #eff7e7);
+}
+
+#welcome.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-nav,
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-family: 'Lora', Georgia, serif;
+  color: var(--green);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.4px;
+}
+
+.welcome-nav > span {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.welcome-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 35px 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  background: #e2f0d6;
+  color: var(--dark-green);
+  padding: 11px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 22px;
+  letter-spacing: .4px;
+}
+
+.welcome-text h1 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(36px, 5vw, 65px);
+  line-height: 1.2;
+  color: var(--dark-green);
+}
+
+.welcome-text h1 span {
+  display: block;
+  color: var(--leaf);
+  font-size: .85em;
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+.welcome-text h1 strong {
+  color: #327346;
+  font-size: .8em;
+}
+
+.welcome-text > p {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 540px;
+  line-height: 1.9;
+  margin: 24px 0;
+}
+
+.main-btn,
+.calculate-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 35px;
+  padding: 17px 28px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 6px 15px #286b3d35;
+}
+
+.main-btn:hover,
+.calculate-btn:hover {
+  background: var(--dark-green);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px #194b2c45;
+}
+
+.welcome-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ==========================================
+   FIRST PAGE - SEEDLING PHOTOGRAPH
+========================================== */
+
+.tree-scene {
+  min-height: 420px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.welcome-photo {
+  display: block;
+  width: 100%;
+  max-width: 570px;
+  height: 390px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 24px;
+  box-shadow: 0 18px 42px rgba(29, 53, 31, .22);
+  border: 5px solid rgba(255, 255, 255, .88);
+}
+
+.tree-label {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92%;
+  text-align: center;
+  background: white;
+  padding: 13px 20px;
+  border-radius: 12px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 5px 20px #28552c20;
+  z-index: 3;
+}
+
+/* ==========================================
+   WELCOME FOOTER
+========================================== */
+
+.welcome-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-top: 1px solid #d6e5cf;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ==========================================
+   SECOND AND THIRD PAGE
+   SOIL PHOTOGRAPH BACKGROUND
+========================================== */
+
+.inner-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 25px 6% 45px;
+}
+
+.inner-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+
+  background-image: url("soil-backgroung.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.top-nav {
+  padding: 12px 0 22px;
+  border-bottom: 1px solid #ffffffb0;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-links button {
+  background: #ffffffed;
+  border: 1px solid #b9d6b5;
+  color: var(--dark-green);
+  border-radius: 25px;
+  padding: 11px 19px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-links button:hover {
+  background: var(--green);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   SECTION HEADINGS
+========================================== */
+
+.section-heading {
+  text-align: center;
+  margin: 42px auto 35px;
+}
+
+.section-heading h1 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(30px, 4vw, 48px);
+  color: var(--dark-green);
+  margin-bottom: 12px;
+}
+
+.section-heading h1 span {
+  color: #5d9845;
+}
+
+.section-heading p {
+  color: #294b32;
+  font-size: 18px;
+}
+
+/* ==========================================
+   FARMER FRIENDLY CARDS
+========================================== */
+
+.glass-card {
+  background: rgba(255, 255, 248, .96);
+  border: 2px solid white;
+  border-radius: 22px;
+  padding: 27px;
+  box-shadow: 0 8px 25px #273f241c;
+  backdrop-filter: blur(10px);
+}
+
+.card-tag {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--green);
+}
+
+.glass-card h2 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 25px;
+  color: var(--dark-green);
+  margin: 10px 0 20px;
+}
+
+/* ==========================================
+   MIR SPECTROSCOPY PAGE
+========================================== */
+
+.mir-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 23px;
+}
+
+.machine-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.machine-illustration {
+  background: #d8e8d4;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.machine-top {
+  background: var(--dark-green);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 10px 10px 0 0;
+}
+
+.machine-screen {
+  background: #263e35;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.machine-light {
+  width: 13px;
+  height: 13px;
+  background: #8cf18d;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #8cf18d;
+}
+
+.machine-display {
+  flex: 1;
+  padding: 17px;
+  background: #e7f2df;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.machine-display span,
+.machine-display small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.machine-display strong {
+  color: var(--green);
+  font-size: 21px;
+}
+
+.machine-slot {
+  height: 12px;
+  background: #68846d;
+  margin: 0 15px;
+}
+
+.machine-base {
+  display: flex;
+  justify-content: space-around;
+  padding: 15px;
+  background: #47764b;
+  color: white;
+  font-size: 11px;
+  border-radius: 0 0 10px 10px;
+}
+
+.sample-icon {
+  text-align: center;
+  color: var(--dark-green);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 2.5;
+}
+
+/* MIR WORKING STEPS */
+
+.steps {
+  display: grid;
+  gap: 22px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+.step > span {
+  min-width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: #dcebd3;
+  color: var(--dark-green);
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.step h3 {
+  font-size: 16px;
+  color: var(--dark-green);
+  margin: 2px 0 5px;
+}
+
+.step p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #526b55;
+}
+
+/* ==========================================
+   MIR SPECTRUM GRAPH
+========================================== */
+
+.spectrum-card {
+  margin-top: 24px;
+}
+
+.spectrum-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.spectrum-label {
+  background: #e2efd9;
+  color: var(--dark-green);
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+#spectrumChart {
+  width: 100%;
+  height: 250px;
+  display: block;
+}
+
+.spectrum-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.green {
+  background: #398a55;
+}
+
+/* ==========================================
+   MIR OUTPUT CARDS
+========================================== */
+
+.output-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  margin-top: 24px;
+}
+
+.output-card {
+  background: #fffef3ed;
+  border: 1px solid white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #273f2418;
+  transition: .3s;
+}
+
+.output-card:hover {
+  transform: translateY(-6px);
+  background: white;
+}
+
+.output-card > span {
+  font-size: 34px;
+}
+
+.output-card h3 {
+  margin: 12px 0 8px;
+  font-size: 16px;
+  color: var(--dark-green);
+}
+
+.output-card p {
+  color: #526b55;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.center-action {
+  text-align: center;
+  margin: 32px 0 10px;
+}
+
+/* ==========================================
+   SOIL DASHBOARD
+========================================== */
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: .85fr 1.4fr;
+  gap: 23px;
+  align-items: start;
+}
+
+.input-card,
+.result-card {
+  padding: 27px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.plant-decoration {
+  font-size: 38px;
+}
+
+/* ==========================================
+   INPUT FIELDS
+========================================== */
+
+.field-label {
+  display: block;
+  color: var(--dark-green);
+  font-size: 16px;
+  font-weight: 800;
+  margin: 19px 0;
+}
+
+.field-label input {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px;
+  margin-top: 9px;
+  background: white;
+  border: 2px solid #c9ddc3;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 17px;
+  color: var(--dark-green);
+  outline: none;
+  transition: .2s;
+}
+
+.field-label input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #398a5520;
+}
+
+.input-unit {
+  position: relative;
+}
+
+.input-unit input {
+  padding-right: 48px;
+}
+
+.input-unit span {
+  position: absolute;
+  right: 15px;
+  top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ==========================================
+   CALCULATE BUTTON
+========================================== */
+
+.calculate-btn {
+  width: 100%;
+  margin-top: 15px;
+  font-size: 16px;
+  padding: 18px;
+}
+
+.input-note {
+  font-size: 13px;
+  color: #536b54;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+/* ==========================================
+   RESULT TOP
+========================================== */
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 17px;
+  background: #e5f0dc;
+  border-radius: 14px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.result-top h3 {
+  font-size: 17px;
+  margin-top: 5px;
+}
+
+.status-pill {
+  background: #d0e5c9;
+  color: var(--dark-green);
+  padding: 9px 13px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   FERTILITY SCORE
+========================================== */
+
+.score-area {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  margin: 28px 0;
+}
+
+.score-circle {
+  flex-shrink: 0;
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    #398a55 0deg,
+    #e2eddc 0deg
+  );
+
+  border: 8px solid #e8f2e3;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.score-circle strong {
+  font-size: 32px;
+  color: var(--dark-green);
+}
+
+.score-circle span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.score-description h3 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 21px;
+  color: var(--green);
+  margin-bottom: 7px;
+}
+
+.score-description p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #526b55;
+}
+
+/* ==========================================
+   BAR CHART
+========================================== */
+
+.chart-title {
+  font-size: 17px;
+  color: var(--dark-green);
+  margin: 25px 0 13px;
+}
+
+.chart-container {
+  background: #fffef4;
+  padding: 13px;
+  border-radius: 15px;
+  border: 1px solid #e2eadc;
+}
+
+#soilChart {
+  display: block;
+  width: 100%;
+  height: 250px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 15px 0;
+  font-size: 12px;
+  color: #465f48;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+
+/* ==========================================
+   SOIL RECOMMENDATIONS
+========================================== */
+
+.recommendations {
+  background: #e9f3df;
+  border: 1px solid #d6e7ca;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 24px;
+}
+
+.recommendations h3 {
+  font-size: 16px;
+  color: var(--dark-green);
+  margin-bottom: 13px;
+}
+
+#recommendationList p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #435f46;
+  padding: 5px 0;
+}
+
+/* ==========================================
+   CROP RECOMMENDATION
+========================================== */
+
+.crop-recommendation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #d8ebcf;
+  padding: 18px;
+  border-radius: 15px;
+  margin-top: 18px;
+}
+
+.crop-emoji {
+  font-size: 39px;
+}
+
+.crop-recommendation small {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.crop-recommendation h3 {
+  color: var(--dark-green);
+  font-size: 17px;
+  margin-top: 5px;
+}
+
+/* ==========================================
+   RESET BUTTON
+========================================== */
+
+.reset-btn {
+  background: #e0ecd9;
+  color: var(--dark-green);
+  border: none;
+  border-radius: 30px;
+  padding: 13px 23px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.reset-btn:hover {
+  background: #c8dfbd;
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   DASHBOARD FOOTER
+========================================== */
+
+.dashboard-footer {
+  text-align: center;
+  padding: 35px 0 0;
+  color: #344f37;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   BUTTON ACCESSIBILITY
+========================================== */
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - TABLETS
+========================================== */
+
+@media (max-width: 850px) {
+
+  .welcome-content,
+  .mir-layout,
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-content {
+    text-align: center;
+  }
+
+  .welcome-text > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .welcome-stats {
+    justify-content: center;
+  }
+
+  .tree-scene {
+    min-height: 380px;
+  }
+
+  .welcome-photo {
+    height: 340px;
+  }
+
+  .output-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-layout {
+    max-width: 650px;
+    margin: auto;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+
+  #welcome,
+  .inner-page {
+    padding: 17px 4%;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .welcome-nav > span {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .tree-scene {
+    min-height: 290px;
+  }
+
+  .welcome-photo {
+    height: 260px;
+    border-radius: 16px;
+  }
+
+  .tree-label {
+    font-size: 12px;
+    padding: 10px 13px;
+  }
+
+  .nav-links {
+    gap: 5px;
+  }
+
+  .nav-links button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .glass-card {
+    padding: 18px;
+  }
+
+  .output-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .output-card {
+    padding: 14px;
+  }
+
+  .score-circle {
+    width: 100px;
+    height: 100px;
+  }
+
+  .score-area {
+    gap: 13px;
+  }
+
+  .welcome-footer {
+    font-size: 9px;
+  }
+
+  .spectrum-info {
+    font-size: 10px;
+  }
+
+  .welcome-text > p,
+  .section-heading p {
+    font-size: 16px;
+  }
+
+}
+
+/* ==========================================
+   END OF SOILSENSE CSS
+========================================== */

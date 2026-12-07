@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soil Fertility Assessment</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- PAGE 1: WELCOME -->
+  <section id="welcome" class="page active">
+
+    <nav class="welcome-nav">
+      <div class="brand">🌿 SoilSense</div>
+      <span>SMART AGRICULTURE PROJECT</span>
+    </nav>
+
+    <div class="welcome-content">
+
+      <div class="welcome-text">
+        <span class="eyebrow">🌱 GROW BETTER, LIVE GREENER</span>
+
+        <h1>
+          Welcome to our
+          <span>Project</span>
+          <strong>SOIL FERTILITY<br>ASSESSMENT</strong>
+        </h1>
+
+        <p>
+          Discover the hidden secrets of your soil.
+          Explore MIR spectroscopy, understand soil nutrients
+          and make smarter agricultural decisions.
+        </p>
+
+        <button class="main-btn" onclick="goToPage('mir')">
+          Explore Our Project 🌱 →
+        </button>
+
+        <div class="welcome-stats">
+          <span>🌍 Sustainable Farming</span>
+          <span>🔬 Smart Soil Analysis</span>
+        </div>
+      </div>
+
+      <!-- FIRST PAGE IMAGE -->
+      <div class="tree-scene">
+
+        <img
+          class="welcome-photo"
+          src="image.png"
+          alt="Young green seedlings growing in rich, healthy soil"
+        >
+
+        <div class="tree-label">
+          Healthy soil is the foundation of a healthy harvest.
+        </div>
+
+      </div>
+
+    </div>
+
+    <footer class="welcome-footer">
+      <span>🌼 Nurturing Soil, Growing Future</span>
+      <span>SOILSENSE © 2026</span>
+    </footer>
+
+  </section>
+
+
+  <!-- PAGE 2: MIR SPECTROSCOPY -->
+  <section id="mir" class="page inner-page">
+
+    <nav class="top-nav">
+      <div class="brand">🌿 SoilSense</div>
+
+      <div class="nav-links">
+        <button onclick="goToPage('welcome')">Home</button>
+        <button onclick="goToPage('mir')">MIR Analysis</button>
+        <button onclick="goToPage('dashboard')">Dashboard</button>
+      </div>
+    </nav>
+
+    <div class="section-heading">
+      <span class="eyebrow">🔬 SCIENCE MEETS AGRICULTURE</span>
+
+      <h1>Understanding <span>MIR Spectroscopy</span></h1>
+
+      <p>
+        Discover the invisible chemical fingerprint of your soil.
+      </p>
+    </div>
+
+    <div class="mir-layout">
+
+      <div class="glass-card machine-card">
+
+        <span class="card-tag">MIR TECHNOLOGY</span>
+
+        <div class="machine-illustration">
+
+          <div class="machine-top">
+            MIR SPECTROMETER
+          </div>
+
+          <div class="machine-screen">
+            <div class="machine-light"></div>
+
+            <div class="machine-display">
+              <span>SOIL ANALYSIS</span>
+              <strong>FTIR / MIR</strong>
+              <small>Scanning sample...</small>
+            </div>
+          </div>
+
+          <div class="machine-slot"></div>
+
+          <div class="machine-base">
+            <span>POWER ●</span>
+            <span>STATUS ●</span>
+          </div>
+
+        </div>
+
+        <div class="sample-icon">
+          🧪 <span>Soil Sample</span> →
+          <span>🔬 MIR Scan</span> →
+          <span>📊 Spectrum</span>
+        </div>
+
+      </div>
+
+
+      <div class="glass-card explanation-card">
+
+        <span class="card-tag">HOW DOES IT WORK?</span>
+
+        <h2>From Soil Sample to Spectral Data</h2>
+
+        <div class="steps">
+
+          <div class="step">
+            <span>01</span>
+            <div>
+              <h3>Soil Collection</h3>
+              <p>
+                A representative soil sample is collected
+                and prepared for analysis.
+              </p>
+            </div>
+          </div>
+
+          <div class="step">
+            <span>02</span>
+            <div>
+              <h3>MIR Radiation</h3>
+              <p>
+                Mid-infrared radiation interacts with
+                chemical bonds in the soil sample.
+              </p>
+            </div>
+          </div>
+
+          <div class="step">
+            <span>03</span>
+            <div>
+              <h3>Spectral Measurement</h3>
+              <p>
+                The instrument records spectral responses
+                at different wavenumbers.
+              </p>
+            </div>
+          </div>
+
+          <div class="step">
+            <span>04</span>
+            <div>
+              <h3>Soil Interpretation</h3>
+              <p>
+                Calibrated models can estimate selected
+                soil properties from spectral data.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="glass-card spectrum-card">
+
+      <div class="spectrum-header">
+
+        <div>
+          <span class="card-tag">SPECTRAL VISUALIZATION</span>
+          <h2>Example MIR Spectrum</h2>
+        </div>
+
+        <span class="spectrum-label">Illustrative data</span>
+
+      </div>
+
+      <canvas id="spectrumChart"></canvas>
+
+      <div class="spectrum-info">
+        <div>
+          <span class="dot green"></span>
+          Absorption response
+        </div>
+
+        <div>Wavenumber (cm⁻¹)</div>
+
+        <div>
+          Illustrative spectrum, not measured sample data
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="output-grid">
+
+      <div class="output-card">
+        <span>🧬</span>
+        <h3>Soil Organic Matter</h3>
+        <p>
+          Provides information useful for estimating
+          organic matter through calibration.
+        </p>
+      </div>
+
+      <div class="output-card">
+        <span>💧</span>
+        <h3>Soil Moisture</h3>
+        <p>
+          Can provide information related to water content
+          and soil characteristics.
+        </p>
+      </div>
+
+      <div class="output-card">
+        <span>🧪</span>
+        <h3>Chemical Properties</h3>
+        <p>
+          Supports estimation of selected chemical
+          properties with suitable models.
+        </p>
+      </div>
+
+      <div class="output-card">
+        <span>🌾</span>
+        <h3>Fertility Prediction</h3>
+        <p>
+          Calibrated soil data can support fertility
+          assessment and crop decisions.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div class="center-action">
+      <button
+        class="main-btn"
+        onclick="goToPage('dashboard')"
+      >
+        Continue to Soil Assessment 🌱 →
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- PAGE 3: SOIL FERTILITY DASHBOARD -->
+  <section id="dashboard" class="page inner-page">
+
+    <nav class="top-nav">
+
+      <div class="brand">🌿 SoilSense</div>
+
+      <div class="nav-links">
+        <button onclick="goToPage('welcome')">Home</button>
+        <button onclick="goToPage('mir')">MIR Analysis</button>
+        <button onclick="goToPage('dashboard')">Dashboard</button>
+      </div>
+
+    </nav>
+
+
+    <div class="section-heading">
+
+      <span class="eyebrow">🌱 YOUR SOIL, YOUR FUTURE</span>
+
+      <h1>Soil Fertility <span>Dashboard</span></h1>
+
+      <p>
+        Enter soil parameters and explore an illustrative
+        fertility assessment.
+      </p>
+
+    </div>
+
+
+    <div class="dashboard-layout">
+
+
+      <!-- INPUT PANEL -->
+      <div class="glass-card input-card">
+
+        <div class="panel-heading">
+
+          <div>
+            <span class="card-tag">SOIL PARAMETERS</span>
+            <h2>Soil Sample Details 🪴</h2>
+          </div>
+
+          <span class="plant-decoration">🌿</span>
+
+        </div>
+
+
+        <label class="field-label">
+          Sample Name
+
+          <input
+            type="text"
+            id="sampleName"
+            value="My Soil Sample"
+          >
+        </label>
+
+
+        <label class="field-label">
+          Soil pH
+
+          <div class="input-unit">
+            <input
+              type="number"
+              id="ph"
+              value="6.5"
+              min="0"
+              max="14"
+              step="0.1"
+            >
+            <span>pH</span>
+          </div>
+        </label>
+
+
+        <label class="field-label">
+          Nitrogen (N)
+
+          <div class="input-unit">
+            <input
+              type="number"
+              id="nitrogen"
+              value="45"
+              min="0"
+              max="100"
+              step="0.1"
+            >
+            <span>%</span>
+          </div>
+        </label>
+
+
+        <label class="field-label">
+          Phosphorus (P)
+
+          <div class="input-unit">
+            <input
+              type="number"
+              id="phosphorus"
+              value="30"
+              min="0"
+              max="100"
+              step="0.1"
+            >
+            <span>%</span>
+          </div>
+        </label>
+
+
+        <label class="field-label">
+          Potassium (K)
+
+          <div class="input-unit">
+            <input
+              type="number"
+              id="potassium"
+              value="25"
+              min="0"
+              max="100"
+              step="0.1"
+            >
+            <span>%</span>
+          </div>
+        </label>
+
+
+        <label class="field-label">
+          Organic Carbon
+
+          <div class="input-unit">
+            <input
+              type="number"
+              id="organic"
+              value="1.2"
+              min="0"
+              max="20"
+              step="0.1"
+            >
+            <span>%</span>
+          </div>
+        </label>
+
+
+        <label class="field-label">
+          Soil Moisture
+
+          <div class="input-unit">
+            <input
+              type="number"
+              id="moisture"
+              value="35"
+              min="0"
+              max="100"
+              step="0.1"
+            >
+            <span>%</span>
+          </div>
+        </label>
+
+
+        <button
+          class="calculate-btn"
+          onclick="calculateSoil()"
+        >
+          🌱 Calculate Soil Fertility
+        </button>
+
+
+        <p class="input-note">
+          Demo inputs only. Replace them with laboratory
+          or validated MIR model outputs for real assessment.
+        </p>
+
+      </div>
+
+
+
+      <!-- RESULT PANEL -->
+      <div class="glass-card result-card">
+
+        <div class="panel-heading">
+
+          <div>
+            <span class="card-tag">ASSESSMENT RESULTS</span>
+            <h2>Your Soil Report 🌼</h2>
+          </div>
+
+          <span class="plant-decoration">🌻</span>
+
+        </div>
+
+
+        <div class="result-top">
+
+          <div>
+            <span class="muted">Sample</span>
+            <h3 id="resultName">My Soil Sample</h3>
+          </div>
+
+          <div class="status-pill" id="status">
+            Awaiting calculation
+          </div>
+
+        </div>
+
+
+        <div class="score-area">
+
+          <div class="score-circle" id="scoreCircle">
+
+            <strong id="fertilityScore">--</strong>
+
+            <span>Demo score</span>
+
+          </div>
+
+
+          <div class="score-description">
+
+            <h3 id="fertilityLabel">
+              Ready to grow?
+            </h3>
+
+            <p id="fertilityMessage">
+              Enter your soil details and calculate
+              to see the assessment.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <h3 class="chart-title">
+          🌈 Soil Parameter Distribution
+        </h3>
+
+
+        <div class="chart-container">
+          <canvas id="soilChart"></canvas>
+        </div>
+
+
+        <div class="chart-legend">
+
+          <span>
+            <i class="legend-color" style="background:#398a55"></i>
+            Nitrogen
+          </span>
+
+          <span>
+            <i class="legend-color" style="background:#e6b84d"></i>
+            Phosphorus
+          </span>
+
+          <span>
+            <i class="legend-color" style="background:#4b9ab0"></i>
+            Potassium
+          </span>
+
+          <span>
+            <i class="legend-color" style="background:#a58ac5"></i>
+            Organic Carbon
+          </span>
+
+          <span>
+            <i class="legend-color" style="background:#e68a65"></i>
+            Moisture
+          </span>
+
+        </div>
+
+
+        <div class="recommendations">
+
+          <h3>🌿 Soil Care Recommendations</h3>
+
+          <div id="recommendationList">
+            <p>
+              🌱 Your recommendations will appear here
+              after calculation.
+            </p>
+          </div>
+
+        </div>
+
+
+        <div class="crop-recommendation">
+
+          <span class="crop-emoji">🌾</span>
+
+          <div>
+            <small>DEMO CROP SUGGESTION</small>
+
+            <h3 id="cropName">
+              Awaiting assessment
+            </h3>
+          </div>
+
+        </div>
+
+
+        <button
+          class="reset-btn"
+          onclick="resetSoil()"
+        >
+          ↻ Reset Assessment
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <footer class="dashboard-footer">
+      Made with 🌱 for a greener tomorrow | SoilSense 2026
+    </footer>
+
+  </section>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
